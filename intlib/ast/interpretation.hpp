@@ -35,10 +35,10 @@
 
 #include <memory>
 
-#include <ale/ast/Node.hpp>
+#include <ale/ast/node.hpp>
 
-#include <intlib/ast/Evaluation.hpp>
-#include <intlib/ast/EvaluationContext.hpp>
+#include <intlib/ast/evaluation.hpp>
+#include <intlib/ast/evaluation-context.hpp>
 
 namespace intlib {
 namespace ast {

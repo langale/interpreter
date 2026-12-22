@@ -35,13 +35,13 @@
 
 #include <generator>
 
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
+#include <ale/ast/constant-nodes/variable-node.hpp>
+#include <ale/ast/constant-nodes/subscripted-variable-node.hpp>
+#include <ale/ast/structure-nodes/comma-separated-group-node.hpp>
+#include <ale/ast/structure-nodes/sequence-node.hpp>
 
-#include <intlib/ast/Evaluation.hpp>
-#include <intlib/ast/EvaluationContext.hpp>
+#include <intlib/ast/evaluation.hpp>
+#include <intlib/ast/evaluation-context.hpp>
 
 namespace intlib {
 namespace ast {

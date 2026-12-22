@@ -31,8 +31,8 @@
  *
  ********************************************************************/
 
-#include <intlib/memory/WrappedAny.hpp>
-#include <intlib/memory/Variable.hpp>
+#include <intlib/memory/wrapped-any.hpp>
+#include <intlib/memory/variable.hpp>
 
 namespace intlib {
 namespace memory {

@@ -36,8 +36,8 @@
 #include <stdfloat>
 #include <cstdint>
 
-#include <intlib/memory/WrappedAny.hpp>
-#include <intlib/detail/type_string_cpp.hpp>
+#include <intlib/memory/wrapped-any.hpp>
+#include <intlib/detail/type-string-cpp.hpp>
 
 namespace intlib {
 namespace detail {

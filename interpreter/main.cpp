@@ -33,17 +33,17 @@
 #include <print>
 
 #include <ale/lexer/lexer.hpp>
-#include <ale/lexer/utils/token_type_to_string.hpp>
-#include <ale/lexer/utils/tokenize_error_to_string.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/utils/error_to_string.hpp>
-#include <ale/parser/utils/rule_to_string.hpp>
-#include <ale/parser/Parser.hpp>
-#include <ale/logger/Logger.hpp>
+#include <ale/lexer/utils/token-type-to-string.hpp>
+#include <ale/lexer/utils/tokenize-error-to-string.hpp>
+#include <ale/parser/utils/parse-result.hpp>
+#include <ale/parser/utils/error-to-string.hpp>
+#include <ale/parser/utils/rule-to-string.hpp>
+#include <ale/parser/parser.hpp>
+#include <ale/logger/logger.hpp>
 
-#include <intlib/Program.hpp>
-#include <intlib/ast/utils/evaluation_error_to_string.hpp>
-#include <intlib/ast/utils/evaluation_function_to_string.hpp>
+#include <intlib/program.hpp>
+#include <intlib/ast/utils/evaluation-error-to-string.hpp>
+#include <intlib/ast/utils/evaluation-function-to-string.hpp>
 
 using TokenType = ale::lexer::TokenType;
 using Token = ale::lexer::Token;

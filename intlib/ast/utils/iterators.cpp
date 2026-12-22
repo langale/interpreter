@@ -38,25 +38,25 @@
 #include <string>
 using namespace std::string_literals;
 
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
+#include <ale/ast/constant-nodes/variable-node.hpp>
+#include <ale/ast/constant-nodes/subscripted-variable-node.hpp>
+#include <ale/ast/structure-nodes/comma-separated-group-node.hpp>
+#include <ale/ast/structure-nodes/sequence-node.hpp>
 #if defined ALE_LOGGING_MESSAGES
-#include <ale/ast/utils/node_type_to_string.hpp>
+#include <ale/ast/utils/node-type-to-string.hpp>
 #endif
 
-#include <intlib/detail/any_to_numeric.hpp>
-#include <intlib/ast/Evaluation.hpp>
-#include <intlib/ast/SequenceExecutionEnvironment.hpp>
-#include <intlib/ast/interpretation.hpp>
-#include <intlib/ast/utils/variable_names.hpp>
-#include <intlib/ast/utils/sequence_execution.hpp>
+#include <intlib/detail/any-to-numeric.hpp>
 #include <intlib/ast/evaluation.hpp>
+#include <intlib/ast/sequence-execution-environment.hpp>
+#include <intlib/ast/interpretation.hpp>
+#include <intlib/ast/utils/variable-names.hpp>
+#include <intlib/ast/utils/sequence-execution.hpp>
+#include <intlib/ast/evaluate.hpp>
 #include <intlib/logger/macros.hpp>
 #if defined ALE_LOGGING_MESSAGES
-#include <intlib/ast/utils/evaluation_function_to_string.hpp>
-#include <intlib/ast/utils/evaluation_result_to_string.hpp>
+#include <intlib/ast/utils/evaluation-function-to-string.hpp>
+#include <intlib/ast/utils/evaluation-result-to-string.hpp>
 #endif
 
 namespace intlib {

@@ -33,41 +33,41 @@
 
 #include <string>
 
-#include <ale/ast/n_ary_nodes/ArithmeticNode.hpp>
-#include <ale/ast/n_ary_nodes/ComparisonNode.hpp>
-#include <ale/ast/n_ary_nodes/LogicalNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
-#include <ale/ast/n_ary_nodes/ProgramNode.hpp>
+#include <ale/ast/expression-nodes/arithmetic-node.hpp>
+#include <ale/ast/expression-nodes/comparison-node.hpp>
+#include <ale/ast/expression-nodes/logical-node.hpp>
+#include <ale/ast/structure-nodes/subscope-modifier-node.hpp>
+#include <ale/ast/constant-nodes/subscripted-variable-node.hpp>
+#include <ale/ast/structure-nodes/comma-separated-group-node.hpp>
+#include <ale/ast/structure-nodes/program-node.hpp>
 
-#include <ale/ast/ternary_nodes/IfElseNode.hpp>
+#include <ale/ast/control-flow-nodes/if-else-node.hpp>
 
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationConstNode.hpp>
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationLetNode.hpp>
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationDeclareNode.hpp>
-#include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
-#include <ale/ast/binary_nodes/WhileLoopNode.hpp>
+#include <ale/ast/structure-nodes/declaration-const-node.hpp>
+#include <ale/ast/structure-nodes/declaration-let-node.hpp>
+#include <ale/ast/structure-nodes/declaration-declare-node.hpp>
+#include <ale/ast/structure-nodes/assignation-node.hpp>
+#include <ale/ast/structure-nodes/sequence-node.hpp>
+#include <ale/ast/control-flow-nodes/while-loop-node.hpp>
 
-#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
-#include <ale/ast/unary_nodes/NegationNode.hpp>
-#include <ale/ast/unary_nodes/NegativeNode.hpp>
-#include <ale/ast/unary_nodes/PositiveNode.hpp>
+#include <ale/ast/structure-nodes/function-node.hpp>
+#include <ale/ast/expression-nodes/negation-node.hpp>
+#include <ale/ast/expression-nodes/negative-node.hpp>
+#include <ale/ast/expression-nodes/positive-node.hpp>
 
-#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralFalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/constant-nodes/literal-true-node.hpp>
+#include <ale/ast/constant-nodes/literal-false-node.hpp>
+#include <ale/ast/constant-nodes/literal-string-node.hpp>
+#include <ale/ast/constant-nodes/literal-decimal-node.hpp>
+#include <ale/ast/constant-nodes/literal-unsigned-integer-node.hpp>
+#include <ale/ast/constant-nodes/literal-signed-integer-node.hpp>
+#include <ale/ast/constant-nodes/variable-node.hpp>
 
-#include <ale/ast/utils/node_type_to_string.hpp>
+#include <ale/ast/utils/node-type-to-string.hpp>
 
-#include <intlib/ast/Evaluation.hpp>
 #include <intlib/ast/evaluation.hpp>
-#include <intlib/ast/EvaluationContext.hpp>
+#include <intlib/ast/evaluate.hpp>
+#include <intlib/ast/evaluation-context.hpp>
 
 namespace intlib {
 namespace ast {

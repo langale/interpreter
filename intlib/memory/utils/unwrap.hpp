@@ -33,7 +33,7 @@
 
 #pragma once
 
-#include <intlib/memory/WrappedAny.hpp>
+#include <intlib/memory/wrapped-any.hpp>
 
 namespace intlib {
 namespace memory {

@@ -35,8 +35,8 @@
 
 #if defined ALE_LOGGING_MESSAGES
 
-#include <ale/logger/Logger.hpp>
-#include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/logger.hpp>
+#include <ale/logger/automatic-tab.hpp>
 
 #define INTERPRETER_ENTER_AST_FUNCTION                                         \
 	ale::logger::GreenTab ale_tabulator_variable_do_not_use(                   \

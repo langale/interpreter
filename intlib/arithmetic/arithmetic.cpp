@@ -32,15 +32,15 @@
  ********************************************************************/
 
 #if defined ALE_LOGGING_MESSAGES
-#include <ale/ast/utils/node_type_to_string.hpp>
+#include <ale/ast/utils/node-type-to-string.hpp>
 #endif
 
 #include <intlib/arithmetic/arithmetic.hpp>
-#include <intlib/detail/type_traits_cpp.hpp>
-#include <intlib/detail/any_conversion.hpp>
+#include <intlib/detail/type-traits-cpp.hpp>
+#include <intlib/detail/any-conversion.hpp>
 #include <intlib/logger/macros.hpp>
 #if defined ALE_LOGGING_MESSAGES
-#include <intlib/memory/utils/wrapped_any_to_string.hpp>
+#include <intlib/memory/utils/wrapped-any-to-string.hpp>
 #endif
 
 namespace intlib {

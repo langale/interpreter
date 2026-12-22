@@ -35,9 +35,9 @@
 
 #include <optional>
 
-#include <ale/ast/utils/node_type_enum.hpp>
+#include <ale/ast/utils/node-type-enum.hpp>
 
-#include <intlib/memory/WrappedAny.hpp>
+#include <intlib/memory/wrapped-any.hpp>
 #include <intlib/comparison/definitions.hpp>
 
 namespace intlib {

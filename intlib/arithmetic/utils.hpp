@@ -35,10 +35,10 @@
 
 #include <optional>
 
-#include <ale/detail/make_optional.hpp>
+#include <ale/detail/make-optional.hpp>
 
-#include <intlib/memory/WrappedAny.hpp>
-#include <intlib/detail/type_string_cpp.hpp>
+#include <intlib/memory/wrapped-any.hpp>
+#include <intlib/detail/type-string-cpp.hpp>
 #include <intlib/detail/macros.hpp>
 #include <intlib/arithmetic/definitions.hpp>
 

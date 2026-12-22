@@ -33,129 +33,68 @@
 
 #pragma once
 
+#include <expected>
+#include <vector>
 #include <string>
 #include <any>
 
-#include <ale/ast/utils/node_type_enum.hpp>
-#include <ale/ast/n_ary_nodes/ArithmeticNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
-#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
-#include <ale/ast/n_ary_nodes/ProgramNode.hpp>
-#include <ale/ast/ternary_nodes/IfElseNode.hpp>
-#include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/DeclarationNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
-#include <ale/ast/binary_nodes/WhileLoopNode.hpp>
-#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
-#include <ale/ast/unary_nodes/NegationNode.hpp>
-#include <ale/ast/unary_nodes/NegativeNode.hpp>
-#include <ale/ast/unary_nodes/PositiveNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralFalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/detail/make-expected.hpp>
 
-#include <intlib/ast/EvaluationContext.hpp>
-#include <intlib/ast/Evaluation.hpp>
+#include <intlib/ast/utils/evaluation-error-enum.hpp>
+#include <intlib/ast/utils/evaluation-function-enum.hpp>
+#include <intlib/ast/evaluation-result.hpp>
+#include <intlib/ast/evaluation-error.hpp>
+#include <intlib/detail/type-string-cpp.hpp>
 
 namespace intlib {
 namespace ast {
 
-/* n-ary nodes */
+template <typename type_t>
+using Vec = std::vector<type_t>;
 
-[[nodiscard]] Evaluation evaluate(
-	EvaluationContext& ctx,
-	const ale::ast::ArithmeticNode& v,
-	const ale::ast::node_type_e t
+using Evaluation = std::expected<EvaluationResult, EvaluationError>;
+
+[[nodiscard]] Evaluation append_error(
+	EvaluationError&& err,
+	const evaluation_error_e t,
+	const evaluation_function_e f,
+	std::string&& msg
 );
 
-[[nodiscard]] Evaluation evaluate(
-	EvaluationContext& ctx,
-	const ale::ast::ComparisonNode& v,
-	const ale::ast::node_type_e t
-);
+template <typename type_t>
+using Vec = std::vector<type_t>;
 
-[[nodiscard]] Evaluation evaluate(
-	EvaluationContext& ctx,
-	const ale::ast::LogicalNode& v,
-	const ale::ast::node_type_e t
-);
+template <typename content_t, typename... params_t>
+[[nodiscard]] Evaluation make_good_evaluation(params_t&&...params)
+{
+	if constexpr (std::is_same_v<content_t, EvaluationResult>) {
+		if constexpr (sizeof...(params) > 0) {
+			return ale::detail::make_expected<
+				ale::detail::expected_type_e::Good,
+				Evaluation>(std::forward<params_t>(params)...);
+		}
+		else {
+			return ale::detail::make_expected<
+				ale::detail::expected_type_e::Good,
+				Evaluation>(std::any{}, detail::type_string_cpp<void>);
+		}
+	}
+	else {
+		return ale::detail::
+			make_expected<ale::detail::expected_type_e::Good, Evaluation>(
+				std::in_place_type_t<content_t>{},
+				std::forward<params_t>(params)...
+			);
+	}
+}
 
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::CommaSeparatedGroupNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::SubscopeModifierNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::SubscriptedVariableNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::ProgramNode& v);
-
-/* ternary nodes */
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::IfElseNode& v);
-
-/* binary nodes */
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::AssignationNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::DeclarationNode& decl);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::SequenceNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::WhileLoopNode& v);
-
-/* unary nodes */
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::FunctionNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::NegationNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::NegativeNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(EvaluationContext& ctx, const ale::ast::PositiveNode& v);
-
-/* zero-ary nodes */
-
-[[nodiscard]] Evaluation
-evaluate(const EvaluationContext& ctx, const ale::ast::LiteralTrueNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(const EvaluationContext& ctx, const ale::ast::LiteralFalseNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(const EvaluationContext& ctx, const ale::ast::LiteralStringNode& v);
-
-[[nodiscard]] Evaluation
-evaluate(const EvaluationContext& ctx, const ale::ast::LiteralDecimalNode& v);
-
-[[nodiscard]] Evaluation evaluate(
-	const EvaluationContext& ctx, const ale::ast::LiteralUnsignedIntegerNode& v
-);
-
-[[nodiscard]] Evaluation evaluate(
-	const EvaluationContext& ctx, const ale::ast::LiteralSignedIntegerNode& v
-);
-
-[[nodiscard]] Evaluation
-evaluate(const EvaluationContext& ctx, const ale::ast::VariableNode& v);
+template <typename... params_t>
+[[nodiscard]] Evaluation make_bad_evaluation(params_t&&...params)
+{
+	return ale::detail::make_expected<
+		ale::detail::expected_type_e::Bad,
+		Evaluation>(std::forward<params_t>(params)...);
+}
 
 } // namespace ast
 } // namespace intlib
