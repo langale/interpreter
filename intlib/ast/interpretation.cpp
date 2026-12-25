@@ -33,9 +33,9 @@
 
 #include <string>
 
-#include <ale/ast/expression-nodes/arithmetic-node.hpp>
-#include <ale/ast/expression-nodes/comparison-node.hpp>
-#include <ale/ast/expression-nodes/logical-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/node.hpp>
+#include <ale/ast/expression-nodes/comparison/node.hpp>
+#include <ale/ast/expression-nodes/logical/node.hpp>
 #include <ale/ast/structure-nodes/subscope-modifier-node.hpp>
 #include <ale/ast/constant-nodes/subscripted-variable-node.hpp>
 #include <ale/ast/structure-nodes/comma-separated-group-node.hpp>
@@ -51,16 +51,16 @@
 #include <ale/ast/control-flow-nodes/while-loop-node.hpp>
 
 #include <ale/ast/structure-nodes/function-node.hpp>
-#include <ale/ast/expression-nodes/negation-node.hpp>
-#include <ale/ast/expression-nodes/negative-node.hpp>
-#include <ale/ast/expression-nodes/positive-node.hpp>
+#include <ale/ast/expression-nodes/logical/negation-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/negative-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/positive-node.hpp>
 
-#include <ale/ast/constant-nodes/literal-true-node.hpp>
-#include <ale/ast/constant-nodes/literal-false-node.hpp>
-#include <ale/ast/constant-nodes/literal-string-node.hpp>
-#include <ale/ast/constant-nodes/literal-decimal-node.hpp>
-#include <ale/ast/constant-nodes/literal-unsigned-integer-node.hpp>
-#include <ale/ast/constant-nodes/literal-signed-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/true-node.hpp>
+#include <ale/ast/constant-nodes/literals/false-node.hpp>
+#include <ale/ast/constant-nodes/literals/string-node.hpp>
+#include <ale/ast/constant-nodes/literals/decimal-node.hpp>
+#include <ale/ast/constant-nodes/literals/unsigned-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/signed-integer-node.hpp>
 #include <ale/ast/constant-nodes/variable-node.hpp>
 
 #include <ale/ast/utils/node-type-to-string.hpp>

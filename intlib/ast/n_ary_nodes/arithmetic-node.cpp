@@ -41,7 +41,7 @@
 using namespace std::string_literals;
 
 #include <ale/ast/utils/node-type-enum.hpp>
-#include <ale/ast/expression-nodes/arithmetic-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/node.hpp>
 
 #include <intlib/arithmetic/arithmetic.hpp>
 #include <intlib/ast/evaluation-context.hpp>

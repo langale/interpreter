@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/ast/expression-nodes/negative-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/negative-node.hpp>
 
 #include <intlib/detail/macros.hpp>
 #include <intlib/detail/type-string-cpp.hpp>

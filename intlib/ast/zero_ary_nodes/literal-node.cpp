@@ -33,11 +33,11 @@
 
 #include <stdfloat>
 
-#include <ale/ast/constant-nodes/literal-string-node.hpp>
-#include <ale/ast/constant-nodes/literal-decimal-node.hpp>
-#include <ale/ast/constant-nodes/literal-integer-node.hpp>
-#include <ale/ast/constant-nodes/literal-unsigned-integer-node.hpp>
-#include <ale/ast/constant-nodes/literal-signed-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/string-node.hpp>
+#include <ale/ast/constant-nodes/literals/decimal-node.hpp>
+#include <ale/ast/constant-nodes/literals/integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/unsigned-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/signed-integer-node.hpp>
 
 #include <intlib/ast/evaluation.hpp>
 #include <intlib/ast/evaluation-context.hpp>

@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/ast/constant-nodes/literal-true-node.hpp>
+#include <ale/ast/constant-nodes/literals/true-node.hpp>
 
 #include <intlib/ast/evaluation.hpp>
 #include <intlib/ast/evaluation-context.hpp>

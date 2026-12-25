@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/ast/expression-nodes/positive-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/positive-node.hpp>
 
 #include <intlib/detail/macros.hpp>
 #include <intlib/ast/evaluation-context.hpp>

@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/ast/expression-nodes/negation-node.hpp>
+#include <ale/ast/expression-nodes/logical/negation-node.hpp>
 
 #include <intlib/detail/any-to-bool.hpp>
 #include <intlib/detail/type-string-cpp.hpp>

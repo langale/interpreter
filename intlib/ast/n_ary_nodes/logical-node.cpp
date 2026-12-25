@@ -40,7 +40,7 @@
 using namespace std::string_literals;
 
 #include <ale/ast/utils/node-type-enum.hpp>
-#include <ale/ast/expression-nodes/logical-node.hpp>
+#include <ale/ast/expression-nodes/logical/node.hpp>
 #if defined ALE_LOGGING_MESSAGES
 #include <ale/ast/utils/node-type-to-string.hpp>
 #endif
