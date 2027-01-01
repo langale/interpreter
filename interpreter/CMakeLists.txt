@@ -19,7 +19,7 @@ function(configure_interpreter executable)
 	add_dependencies(${executable} ${INTERPRETER_LIB_NAME})
 	
 	# interpreter library (intlib)
-	target_link_libraries(${executable} ${INTERPRETER_LIB_DIR}/lib${INTERPRETER_LIB_NAME}.so)
+	target_link_libraries(${executable} ${INTERPRETER_LIB_NAME})
 
 	configure_object(${executable})
 

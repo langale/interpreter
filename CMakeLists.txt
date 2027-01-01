@@ -8,7 +8,7 @@ set(INTERPRETER_MINOR 99)
 set(INTERPRETER_PATCH 99)
 set(INTERPRETER_VERSION "${INTERPRETER_MAJOR}.${INTERPRETER_MINOR}.${INTERPRETER_PATCH}")
 
-set(INTERPRETER_DIR ${CMAKE_SOURCE_DIR})
+set(INTERPRETER_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 message(STATUS "INTERPRETER_DIR: ${INTERPRETER_DIR}")
 
 # ******************************************************************************
@@ -116,7 +116,7 @@ function(configure_object thing)
 	target_include_directories(${thing} PRIVATE ${INTERPRETER_DIR})
 
 
-	target_link_libraries(${thing} ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so)
+	target_link_libraries(${thing} ${ALE_LIB_NAME})
 
 
 endfunction(configure_object)
@@ -209,7 +209,7 @@ else()
 endif()
 
 message(STATUS "Compile against ALE:")
-set(ALE_LIB_DIR ${ALE_DIR}/${BUILD_TYPE_DIR}/ale)
+set(ALE_LIB_DIR ${CMAKE_BINARY_DIR}/ale/ale)
 message(STATUS "    ALE_DIR:      ${ALE_DIR}")
 message(STATUS "    ALE_LIB_DIR:  ${ALE_LIB_DIR}")
 message(STATUS "    ALE_LIB_NAME: ${ALE_LIB_NAME}")
@@ -220,7 +220,7 @@ message(STATUS "    ALE_LIB_NAME: ${ALE_LIB_NAME}")
 
 
 
-set(INTERPRETER_LIB_DIR ${INTERPRETER_DIR}/${BUILD_TYPE_DIR}/intlib)
+set(INTERPRETER_LIB_DIR ${CMAKE_CURRENT_BINARY_DIR}/intlib)
 
 # ******************************************************************************
 # Build-dependent options
